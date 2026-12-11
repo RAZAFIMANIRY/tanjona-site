@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanjona Pro</title>
+<meta name="claude:search" content="Site vitrine d'un centre de formation professionnelle à Ambohimanarina Antanety, Antananarivo. Présente la formation courte en maintenance informatique et réseaux (144 heures, 10 modules), les formats, les prochaines filières et un message de pré-inscription à copier. Style sobre, vert profond et corail, avec les huit fils d'un câble réseau en motif. Aussi appelé page d'accueil d'une école de formation.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Concept: une page de présentation en colonnes nettes; le motif central est le câble RJ45 (T568B) avec ses huit fils. */
+:root {
+  --bg: #f2f5f3;
+  --surface: #ffffff;
+  --fg: #12262a;
+  --muted: #526669;
+  --line: #d3dedb;
+  --accent: #0b6b5d;
+  --accent-ink: #ffffff;
+  --coral: #d9482a;
+  --panel: #12262a;
+  --panel-fg: #e6eeec;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1b1e;
+    --surface: #132428;
+    --fg: #e6eeec;
+    --muted: #9bb1ae;
+    --line: #25393d;
+    --accent: #3fc1a8;
+    --accent-ink: #082a25;
+    --coral: #ff7a59;
+    --panel: #0a1517;
+    --panel-fg: #e6eeec;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1b1e;
+  --surface: #132428;
+  --fg: #e6eeec;
+  --muted: #9bb1ae;
+  --line: #25393d;
+  --accent: #3fc1a8;
+  --accent-ink: #082a25;
+  --coral: #ff7a59;
+  --panel: #0a1517;
+  --panel-fg: #e6eeec;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
+
+.eyebrow { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* En-tête */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 20px; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 22px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand i { width: 14px; height: 14px; background: var(--coral); display: inline-block; border-radius: 3px; transform: rotate(45deg); }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500; }
+.nav a { text-decoration: none; color: var(--muted); padding-block: 4px; }
+.nav a:hover { color: var(--fg); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 40px 56px; align-items: center; padding-block: 40px 56px; }
+.hero h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); font-weight: 800; margin-block: 14px 20px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 52ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-block; font: 700 16px var(--font-body); padding: 14px 22px; border-radius: 8px; text-decoration: none; border: 2px solid var(--accent); cursor: pointer; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn:hover { filter: brightness(1.08); }
+
+/* Câble RJ45 T568B */
+.cable { background: var(--panel); color: var(--panel-fg); border-radius: 14px; padding: 22px 22px 18px; }
+.cable .sheath { height: 54px; border-radius: 10px 10px 4px 4px; background: linear-gradient(#3a4c50, #243336); margin-bottom: 6px; }
+.wires { display: grid; grid-template-columns: repeat(8, 1fr); gap: 7px; align-items: start; }
+.wire { height: 150px; border-radius: 3px 3px 10px 10px; }
+.w1 { background: repeating-linear-gradient(135deg, #f08a24 0 7px, #f4f1ea 7px 14px); }
+.w2 { background: #f08a24; }
+.w3 { background: repeating-linear-gradient(135deg, #2f9e4f 0 7px, #f4f1ea 7px 14px); }
+.w4 { background: #2f6fd1; }
+.w5 { background: repeating-linear-gradient(135deg, #2f6fd1 0 7px, #f4f1ea 7px 14px); }
+.w6 { background: #2f9e4f; }
+.w7 { background: repeating-linear-gradient(135deg, #8a5a3a 0 7px, #f4f1ea 7px 14px); }
+.w8 { background: #8a5a3a; }
+.pins { display: grid; grid-template-columns: repeat(8, 1fr); gap: 7px; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; text-align: center; color: #9bb1ae; }
+.cable p { margin-top: 14px; font-size: 13.5px; color: #b8c9c6; }
+
+/* Chiffres */
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.fact { padding: 22px 20px; border-left: 1px solid var(--line); }
+.fact:first-child { border-left: 0; padding-left: 0; }
+.fact b { display: block; font-family: var(--font-display); font-size: 2.3rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.fact span { display: block; margin-top: 6px; color: var(--muted); font-size: 15px; }
+
+/* Sections */
+section { padding-block: 72px 8px; }
+.sec-head { display: grid; gap: 10px; margin-bottom: 28px; max-width: 62ch; }
+.sec-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 700; }
+.sec-head p { color: var(--muted); }
+
+/* Programme */
+.prog { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.prog li { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(90px, 200px) 56px; gap: 6px 18px; align-items: center; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.prog .n { font-family: var(--font-mono); color: var(--muted); font-size: 14px; }
+.prog h3 { font-size: 1.12rem; font-weight: 700; }
+.prog p { color: var(--muted); font-size: 15px; margin-top: 2px; }
+.prog .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.prog .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.prog .h { font-family: var(--font-mono); font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+.prog-total { display: flex; justify-content: space-between; padding-block: 14px; font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+
+/* Compétences et formats */
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 26px; min-width: 0; }
+.panel h3 { font-size: 1.3rem; margin-bottom: 14px; }
+.panel ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.panel li::marker { color: var(--accent); }
+.fmt { display: grid; gap: 14px; }
+.fmt div { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.fmt div:last-child { border-bottom: 0; padding-bottom: 0; }
+.fmt b { font-family: var(--font-display); font-size: 1.15rem; }
+.fmt span { display: block; color: var(--muted); font-size: 15px; }
+
+/* À venir */
+.next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.next .panel { background: transparent; border-style: dashed; }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--coral); margin-bottom: 10px; }
+
+/* Inscription */
+.reg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.msg { width: 100%; min-height: 190px; font: 15px/1.5 var(--font-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; resize: vertical; }
+.copied { margin-top: 10px; min-height: 1.4em; font-size: 14px; color: var(--accent); }
+dl { margin: 0; display: grid; gap: 16px; }
+dt { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+dd { margin: 2px 0 0; font-weight: 500; }
+.todo { border-bottom: 2px dashed var(--coral); color: var(--muted); font-weight: 400; }
+
+footer { margin-top: 72px; padding-block: 28px 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--muted); font-size: 14.5px; }
+
+@media (max-width: 820px) {
+  .hero, .cols, .next, .reg { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(3) { border-left: 0; padding-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .prog li { grid-template-columns: 34px minmax(0, 1fr) 52px; }
+  .prog .bar { grid-column: 2 / 4; grid-row: 2; }
+  section { padding-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#accueil"><i></i>Tanjona Pro</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#formation">Formation</a>
+      <a href="#programme">Programme</a>
+      <a href="#avenir">Prochaines filières</a>
+      <a href="#inscription">Pré-inscription</a>
+    </nav>
+  </header>
+
+  <main id="accueil">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Centre de formation · Ambohimanarina Antanety</p>
+        <h1>Apprenez à réparer les ordinateurs et à monter un <em>réseau</em>, en 6 à 12 semaines.</h1>
+        <p class="lead">Une formation courte en maintenance informatique et réseaux. Chaque module se travaille sur de vraies machines, avec un formateur du métier à côté de vous.</p>
+        <div class="cta">
+          <a class="btn primary" href="#inscription">Se pré-inscrire</a>
+          <a class="btn ghost" href="#programme">Voir le programme</a>
+        </div>
+      </div>
+      <aside class="cable" aria-label="Schéma des huit fils d'un câble réseau">
+        <div class="sheath"></div>
+        <div class="wires" aria-hidden="true">
+          <span class="wire w1"></span><span class="wire w2"></span><span class="wire w3"></span><span class="wire w4"></span>
+          <span class="wire w5"></span><span class="wire w6"></span><span class="wire w7"></span><span class="wire w8"></span>
+        </div>
+        <div class="pins" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+        <p>Les huit fils d'un câble RJ45 au standard T568B. Le module 6 vous apprend à les ranger et à les sertir.</p>
+      </aside>
+    </div>
+
+    <div class="facts" id="formation">
+      <div class="fact"><b>144 h</b><span>de formation, surtout en pratique</span></div>
+      <div class="fact"><b>10</b><span>modules, du composant au réseau</span></div>
+      <div class="fact"><b>6 ou 12</b><span>semaines selon le format choisi</span></div>
+      <div class="fact"><b>12</b><span>apprenants au maximum par session</span></div>
+    </div>
+
+    <section id="programme">
+      <div class="sec-head">
+        <p class="eyebrow">Programme</p>
+        <h2>Dix modules, dans l'ordre où on apprend le métier</h2>
+        <p>On commence par ouvrir un ordinateur et on termine par installer un réseau complet. Les barres montrent le poids de chaque module dans les 144 heures.</p>
+      </div>
+      <ol class="prog">
+        <li><span class="n">01</span><div><h3>Initiation</h3><p>Composants, périphériques, vocabulaire, sécurité électrique et antistatique.</p></div><div class="bar"><i style="width:40%"></i></div><span class="h">8 h</span></li>
+        <li><span class="n">02</span><div><h3>Matériel</h3><p>Démontage et montage d'un PC, carte mère, mémoire, stockage, alimentation, BIOS.</p></div><div class="bar"><i style="width:80%"></i></div><span class="h">16 h</span></li>
+        <li><span class="n">03</span><div><h3>Systèmes d'exploitation</h3><p>Installer Windows et Linux, partitionner, poser les pilotes, mettre à jour.</p></div><div class="bar"><i style="width:80%"></i></div><span class="h">16 h</span></li>
+        <li><span class="n">04</span><div><h3>Dépannage logiciel</h3><p>Diagnostic, virus, sauvegarde et récupération de données.</p></div><div class="bar"><i style="width:80%"></i></div><span class="h">16 h</span></li>
+        <li><span class="n">05</span><div><h3>Dépannage matériel</h3><p>Pannes d'alimentation, de carte mère, de disque et d'écran, imprimantes.</p></div><div class="bar"><i style="width:80%"></i></div><span class="h">16 h</span></li>
+        <li><span class="n">06</span><div><h3>Bases des réseaux</h3><p>Modèles OSI et TCP/IP, adresses IPv4, sous-réseaux, câblage RJ45.</p></div><div class="bar"><i style="width:100%"></i></div><span class="h">20 h</span></li>
+        <li><span class="n">07</span><div><h3>Équipements réseau</h3><p>Routeur, switch, Wi-Fi, DHCP, DNS, partage de fichiers, tests avec ping et tracert.</p></div><div class="bar"><i style="width:100%"></i></div><span class="h">20 h</span></li>
+        <li><span class="n">08</span><div><h3>Sécurité</h3><p>Mots de passe, antivirus, pare-feu, sauvegardes.</p></div><div class="bar"><i style="width:40%"></i></div><span class="h">8 h</span></li>
+        <li><span class="n">09</span><div><h3>Métier de technicien</h3><p>Relation client, devis, rapport d'intervention, se mettre à son compte.</p></div><div class="bar"><i style="width:40%"></i></div><span class="h">8 h</span></li>
+        <li><span class="n">10</span><div><h3>Projet final</h3><p>Installer un réseau de 4 à 6 postes et dépanner des pannes préparées par le formateur.</p></div><div class="bar"><i style="width:80%"></i></div><span class="h">16 h</span></li>
+      </ol>
+      <div class="prog-total"><span>Total</span><span>144 h</span></div>
+    </section>
+
+    <section>
+      <div class="cols">
+        <div class="panel">
+          <h3>À la fin, vous savez</h3>
+          <ul>
+            <li>Monter, démonter et remplacer les pièces d'un ordinateur.</li>
+            <li>Installer Windows et Linux sur un poste.</li>
+            <li>Trouver l'origine d'une panne courante et la corriger.</li>
+            <li>Sertir un câble réseau et le tester.</li>
+            <li>Configurer un routeur, un switch et le Wi-Fi.</li>
+            <li>Établir un devis et remettre un rapport au client.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Deux formats, le même contenu</h3>
+          <div class="fmt">
+            <div><b>Intensif</b><span>6 semaines, 6 jours par semaine, 4 heures par jour.</span></div>
+            <div><b>Standard</b><span>12 semaines, 3 jours par semaine, 4 heures par jour.</span></div>
+            <div><b>Évaluation</b><span>Quiz par module, examen pratique, projet final. Assiduité d'au moins 80 % demandée.</span></div>
+            <div><b>Certificat</b><span>Attestation de fin de formation délivrée par le centre.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avenir">
+      <div class="sec-head">
+        <p class="eyebrow">Prochaines filières</p>
+        <h2>Le centre s'agrandit après la maintenance</h2>
+        <p>Les formateurs sont déjà dans l'équipe. Les dates seront annoncées ici et sur nos pages.</p>
+      </div>
+      <div class="next">
+        <div class="panel">
+          <span class="tag">Après la maintenance</span>
+          <h3>Informatique et bureautique</h3>
+          <p>Word, Excel, PowerPoint et Internet, pour travailler en bureau ou en indépendant.</p>
+        </div>
+        <div class="panel">
+          <span class="tag">En préparation</span>
+          <h3>Hôtellerie et restauration</h3>
+          <p>Service en salle, cuisine et management hôtelier, avec des formateurs issus du métier.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="inscription">
+      <div class="sec-head">
+        <p class="eyebrow">Pré-inscription</p>
+        <h2>Réservez votre place pour la prochaine session</h2>
+        <p>Copiez le message, complétez votre nom, puis envoyez-le-nous par téléphone ou sur nos pages. Nous vous répondons avec les dates et le tarif.</p>
+      </div>
+      <div class="reg">
+        <div>
+          <label class="eyebrow" for="msg" style="display:block;margin-bottom:8px">Message à envoyer</label>
+          <textarea class="msg" id="msg" readonly>Bonjour, je souhaite me pré-inscrire à la formation Maintenance informatique et réseaux de Tanjona Pro.
+
+Nom et prénom :
+Téléphone :
+Format souhaité (intensif 6 semaines ou standard 12 semaines) :
+
+Merci de m'indiquer les dates de la prochaine session et le tarif.</textarea>
+          <div style="margin-top:12px"><button class="btn primary" id="copy" type="button">Copier le message</button></div>
+          <p class="copied" id="copied" role="status"></p>
+        </div>
+        <dl>
+          <div><dt>Adresse</dt><dd>Ambohimanarina Antanety, Antananarivo</dd></div>
+          <div><dt>Téléphone et WhatsApp</dt><dd><span class="todo">numéro à compléter</span></dd></div>
+          <div><dt>Page Facebook</dt><dd><span class="todo">lien à compléter</span></dd></div>
+          <div><dt>Horaires de la formation</dt><dd>De 8 h à 12 h ou de 14 h à 18 h</dd></div>
+          <div><dt>Tarif et dates</dt><dd>Communiqués sur demande, avant votre inscription</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Tanjona Pro · Ambohimanarina Antanety, Antananarivo</span>
+    <span>Formation en maintenance informatique et réseaux</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var msg = document.getElementById('msg');
+  var out = document.getElementById('copied');
+  function fallback() {
+    msg.focus();
+    msg.select();
+    out.textContent = 'Texte sélectionné : copiez-le avec le menu de votre téléphone ou Ctrl+C.';
+  }
+  btn.addEventListener('click', function () {
+    try {
+      navigator.clipboard.writeText(msg.value).then(function () {
+        out.textContent = 'Message copié.';
+      }, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body>
+</html>
